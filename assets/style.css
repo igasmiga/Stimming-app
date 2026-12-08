@@ -1,0 +1,17 @@
+.stApp { background:#ffffff; color:#1e3a4a; font-family:Inter,'Segoe UI',Arial,sans-serif; }
+.block-container { max-width:1240px; padding-top:2rem; padding-bottom:3rem; }
+[data-testid="stSidebar"] { background:#f4fbff; border-right:1px solid #d8eef8; }
+[data-testid="stSidebar"] * { color:#245269; }
+[data-testid="stSidebar"] .stButton button { background:#83cdec; border:0; color:#12384b; font-weight:700; }
+.hero { background:#ffffff; border:1px solid #d6edf8; border-left:8px solid #8bd2ef; border-radius:22px; padding:2.1rem 2.5rem; color:#1e3a4a; display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; box-shadow:0 8px 24px rgba(91,178,216,.10); }
+.hero h1 { color:#55b8df; margin:0 0 .25rem; font-size:2.8rem; letter-spacing:-.04em; }
+.hero p { margin:0; font-size:1.05rem; color:#477085; }
+.eyebrow { color:#5e9db7 !important; letter-spacing:.1em; font-size:.72rem !important; font-weight:700; margin-bottom:.55rem !important; }
+.hero-logo-wrap { width:104px; height:104px; border-radius:50%; background:#e7f7fd; border:1px solid #c6eaf8; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.hero-logo { width:82px; height:82px; object-fit:contain; mix-blend-mode:multiply; filter:invert(71%) sepia(51%) saturate(465%) hue-rotate(151deg) brightness(92%) contrast(90%); }
+[data-testid="stMetric"] { background:#ffffff; border:1px solid #dceef6; border-radius:14px; padding:1rem; box-shadow:0 2px 8px rgba(57,137,175,.06); }
+[data-testid="stMetricLabel"] { color:#4b7b90; }
+.stButton button[kind="primary"] { background:#5b8def; border:0; color:#ffffff; font-weight:700; }
+.stButton button[kind="primary"]:hover { background:#4779da; color:#ffffff; }
+.classification-note { background:#e8f7eb; border:1px solid #b9e4c2; border-left:5px solid #63bd77; border-radius:9px; color:#27653a; padding:14px 16px; margin:0 0 1.45rem; font-size:.92rem; }
+@media(max-width:700px) { .hero { padding:1.5rem; } .hero-logo-wrap { width:70px; height:70px; } .hero-logo { width:56px; height:56px; } .hero h1 { font-size:2.1rem; } }
