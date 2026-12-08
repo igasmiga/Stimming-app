@@ -54,14 +54,27 @@ nie wpływając przy tym na predykcje modelu.
 
 ## Uruchomienie
 
+Pełny opis przepływu danych i wszystkich części aplikacji znajduje się w
+[`docs/JAK_DZIALA_APLIKACJA.md`](docs/JAK_DZIALA_APLIKACJA.md).
+
 Wymagany jest Python 3.12 lub nowszy.
 
 ```powershell
 python -m venv .ml-venv
 .\.ml-venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-streamlit run app.py
+.\run_app.ps1
 ```
+
+Po uruchomieniu otwórz `http://127.0.0.1:8501`. Jeśli po aktualizacji
+Streamlita przeglądarka pokazuje pustą stronę, wykonaj twarde odświeżenie
+`Ctrl+Shift+R` albo otwórz adres w oknie prywatnym.
+
+Do wykonania analizy potrzebny jest plik `models/best_classical_stimming.joblib`.
+Repozytorium publiczne zawiera kod i szablony CSV, bez wytrenowanego modelu
+i rzeczywistych pomiarów. Model można przygotować notebookiem opisanym niżej,
+po uzupełnieniu własnych danych oraz etykiet, albo skopiować z osobno przekazanego
+pakietu projektu. Sama strona startowa aplikacji uruchamia się bez modelu.
 
 W aplikacji wybierz dwa pliki: jeden z czujnika na nadgarstku, drugi z czujnika
 w okolicy lędźwiowej. Możesz przesłać bezpośrednio binarne pliki `.ximu3`, ZIP
@@ -86,7 +99,7 @@ czasowe lędźwi. Plik `data/annotations.csv` opisuje przedziały:
 
 ```text
 session_id,start_s,end_s,label,annotator,comment
-SES-001,29,89,x_flapping,IM,pozycja stojąca
+SES-001,29,89,hand_flapping,A01,pozycja stojąca
 ```
 
 Etykiety czasowe zawsze odnoszą się do końcowej, zsynchronizowanej osi czasu
@@ -135,12 +148,13 @@ notebooka w `reports/all_model_comparison.csv`.
 ## Struktura projektu
 
 ```text
-app.py                              interfejs Streamlit
-scripts/imu_pipeline.py             wczytywanie, synchronizacja i łączenie sygnałów
-scripts/build_training_dataset.py   budowa cech dla modeli klasycznych
+app.py                              punkt startowy aplikacji Streamlit
+assets/                             logo i arkusz stylów aplikacji
+src/stimalyzer/                     kod aplikacji i analizy sygnałów
+scripts/                            polecenia uruchamiane z terminala
 notebooks/                          notebooki z eksperymentami ML
-docs/screenshots/                   zrzuty ekranu aplikacji użyte w README
-data/                               lokalne dane, manifest i etykiety
+docs/                               dokumentacja, obrazy i zrzuty ekranu
+data/                               szablony oraz lokalne dane badawcze
 models/                             lokalnie wytrenowane modele
 reports/                            lokalne raporty eksperymentów
 ```

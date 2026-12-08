@@ -3,5 +3,9 @@ pandas>=2.0
 numpy>=1.26
 plotly>=5.20
 scikit-learn>=1.4
+scipy>=1.11
+ximu3==1.8.1
+reportlab>=5.0
 ipykernel>=6.29
 torch>=2.3
+psutil>=5.9
